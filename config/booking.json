@@ -1,0 +1,17 @@
+{
+  "title": "Book time with Yash Sanghvi",
+  "hostName": "Yash Sanghvi",
+  "timezone": "Asia/Kolkata",
+  "hours": "mon-fri 00:00-00:30,17:00-20:00,22:00-24:00",
+  "durations": [30, 60],
+  "stepMin": 30,
+  "bufferMin": 15,
+  "minNoticeHours": 12,
+  "daysAhead": 21,
+  "staleMinutes": 150,
+  "agentTokenHash": "dd9b7ab5bdc4ddebdbd59940b0235bc490206ca7dd159882ca509abfc8393c5d",
+  "agentTokenFile": "",
+  "maxPendingPerEmail": 2,
+  "port": 3000,
+  "dataDir": "/app/data"
+}

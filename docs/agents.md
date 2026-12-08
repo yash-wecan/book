@@ -5,9 +5,10 @@ Calendar credentials and invitation delivery stay in your external integration.
 
 ## Authentication
 
-Run `node tools/setup.mjs`, then give your agent the Book URL and the token from
-`config/agent-token` through its secret store. Keep the token out of booking links,
-repositories, and browser-side code.
+This fork already stores the SHA-256 hash of Yash's agent token in
+`config/booking.json`. Give the agent the Book URL and the token you hold, through
+its secret store. Do not run `node tools/setup.mjs` if that hash must stay in place.
+Keep the token out of booking links, repositories, and browser-side code.
 
 Agent requests need `Authorization: Bearer <token>`. The CLI reads
 `BOOKING_TOKEN_FILE` or `BOOKING_TOKEN`; its fallback is `~/.quirq-booking/token`.

@@ -40,28 +40,33 @@ Any agent or script that makes HTTP requests can use Book; Claude is one option.
 
 ## Quick start
 
+This fork ships **Yash Sanghvi**'s booking config (Cofounder & COO, Quirq AI) in
+[`config/booking.json`](config/booking.json). That file is tracked and copied into
+the Docker image, so a clean checkout deploys with his title, `Asia/Kolkata` hours
+(`mon-fri 00:00-00:30,17:00-20:00,22:00-24:00`), and agent token hash. There is no
+access code, and `invitesFrom` is unset. The raw token is not in the repo:
+`config/agent-token` stays gitignored and out of the image. Do not run
+`node tools/setup.mjs` on this checkout; it would replace the committed hash.
+
 Use Node.js 22 or newer. The declared minimum is Node.js 20.12.
 No `npm install` is necessary: there are no package dependencies.
 
 ```sh
-git clone https://github.com/quirq-ai/book.git
+git clone https://github.com/yash-wecan/book.git
 cd book
-node tools/setup.mjs
+# The image uses dataDir /app/data. For a local process, point DATA_DIR at the checkout:
+DATA_DIR=data node src/server.js
 ```
 
-Edit `config/booking.json` with your name, title, time zone, hours, and durations.
-The example uses Suraj's profile; replace it for your own host. Then start:
-
-```sh
-node src/server.js
-```
+Committed settings listen on port 3000 and store data in `/app/data` (the Launchpad
+volume; the image also sets `DATA_DIR=/app/data`).
 
 Open [localhost:3000](http://localhost:3000). Initially, the calendar displays
 **Availability updating** until your agent publishes availability.
 
-Setup creates a private token in `config/agent-token` and writes only its SHA-256
-hash into `config/booking.json`. Both files are ignored by Git; the raw token is
-also excluded from Docker images. Re-running setup preserves the token and settings.
+`config/booking.json` holds only the SHA-256 hash of Yash's agent token. Keep the
+token itself in the agent's secret store. [`config/booking.example.json`](config/booking.example.json)
+remains the upstream template.
 
 ### Connect an agent
 
@@ -120,15 +125,16 @@ is configured, share it separately or include `code=...` in the link.
 
 ## Docker
 
-Run setup and edit the settings before building:
+This fork is meant to deploy on XO Launchpad straight from the repo. `config/booking.json`
+is not excluded by `.dockerignore`, and the Dockerfile copies `config/` into the image.
+`config/agent-token` is excluded. No setup step is required before the build.
 
 ```sh
-node tools/setup.mjs
-docker build -t quirq-book .
-docker run -d --name quirq-book --restart unless-stopped -p 127.0.0.1:3000:3000 -v quirq-book-data:/app/data -e TRUST_PROXY=false quirq-book
+docker build -t yash-book .
+docker run -d --name yash-book --restart unless-stopped -p 127.0.0.1:3000:3000 -v yash-book-data:/app/data -e TRUST_PROXY=false yash-book
 ```
 
-The image includes settings and the token hash; the raw token is excluded.
+The image includes Yash Sanghvi's settings and the agent token hash; the raw token is excluded.
 Use HTTPS through a reverse proxy for public deployments. Mount persistent storage
 at `/app/data` and run **one replica**: the store and booking lock are process-local.
 See [deployment](docs/deployment.md) for Liftoff, health checks, and backups.
@@ -167,8 +173,9 @@ and run `npm test` before submitting.
 - Pending and confirmed requests block overlapping slots within a single instance.
   The agent must still recheck the external calendar before sending an invitation.
 - JSON files are not encrypted. Protect and back up the data volume.
-- Credentials, local configuration, booking records, logs, and temporary test files
-  are excluded from the repository.
+- The raw agent token, calendar credentials, booking records, logs, and temporary test files
+  are excluded from the repository. This fork does commit `config/booking.json`
+  (host settings and the token hash only).
 
 ## License
 

@@ -5,5 +5,8 @@ node_modules
 .test-tmp
 .deploy-*
 .env*
+# This fork copies config/booking.json into the image (settings and token hash only).
+# Never send the raw agent token or calendar credentials:
 config/agent-token
 config/service-account*.json
+!config/booking.json
