@@ -1,6 +1,7 @@
 node_modules/
 data/
-config/booking.json
+# This fork tracks config/booking.json so a clean checkout and the image include Yash's settings.
+# Never commit the raw agent token:
 config/agent-token
 .test-tmp/
 .deploy-*

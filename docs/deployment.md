@@ -5,20 +5,22 @@ on port 3000 and stores requests and availability under `/app/data`.
 
 ## Prepare
 
-1. Clone this repository and run `node tools/setup.mjs`.
-2. Edit `config/booking.json` for your host, scheduling rules, and displayed sender.
-3. Keep `config/agent-token` in your agent's secret store. Git and Docker exclude it.
+This fork commits `config/booking.json` for Yash Sanghvi (Cofounder & COO, Quirq AI):
+title, `Asia/Kolkata` hours, port 3000, `dataDir` `/app/data`, and the agent token
+hash. A clean checkout already contains those settings, and the Docker image copies
+them. Do not run `node tools/setup.mjs` unless you mean to replace that hash.
+
+1. Clone this repository.
+2. Deploy the committed `config/booking.json`. It sets no access code and leaves `invitesFrom` unset.
+3. Keep the raw token in your agent's secret store. Git and Docker exclude `config/agent-token`. Never commit that file or the token itself.
 4. Run `npm test`, then build the Docker image.
 5. Mount durable storage at `/app/data`, expose through HTTPS, and run exactly one
    instance. Multiple workers or replicas do not share the booking lock.
 
-`config/booking.json` is ignored by Git but included in locally built images.
-Setup places a token hash in that file. If building from a clean Git checkout
-without running setup, configure runtime environment variables or mount a settings
-file using `CONFIG_FILE`.
-
-Keep plain tokens and calendar credentials out of the build context. Runtime
-alternatives are `AGENT_TOKEN_HASH`, `AGENT_TOKEN_FILE`, and `AGENT_TOKEN`.
+`config/booking.json` is tracked in this fork and included in the image. It carries
+the SHA-256 hash only. Keep plain tokens and calendar credentials out of the build
+context. Runtime alternatives are `AGENT_TOKEN_HASH`, `AGENT_TOKEN_FILE`, and
+`AGENT_TOKEN`.
 
 ## Liftoff / XO Launchpad
 
